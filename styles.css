@@ -105,17 +105,45 @@ main {
     background: linear-gradient(to bottom, transparent, var(--color-bg) 40%, var(--color-bg) 60%, transparent);
     padding: 3rem 0;
     white-space: nowrap;
-    display: flex;
-    justify-content: center;
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr var(--word-width, max-content) 1fr;
     align-items: center;
+    column-gap: 10px;
     z-index: 1;
-    user-select: none; /* Prevent text selection */
-    gap: 0 !important;
     pointer-events: none;
 }
 
-#highlight {
-    padding: 0 10px;
+#part1 { justify-self: end; }
+#part2 { justify-self: start; }
+
+@media (max-width: 760px) {
+    main { height: 100dvh; }
+
+    #slogan {
+        position: absolute;
+        grid-template-columns: max-content;
+        justify-content: center;
+        row-gap: 3px;
+        padding: 1rem 0;
+        background: linear-gradient(transparent, var(--color-bg) 35% 65%, transparent);
+    }
+
+    #slogan h1 { margin: 0; }
+
+    #highlight {
+        font-size: clamp(20px, 7vw, 36px);
+        line-height: 1.1;
+    }
+
+    #part1, #part2 {
+        font-size: 15px;
+        line-height: 1.2;
+        text-shadow: 0 0 3px white, 0 0 6px white, 0 0 10px white;
+    }
+
+    #part1 { justify-self: start; }
+    #part2 { justify-self: end; }
 }
 
 .word-list-container {

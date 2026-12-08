@@ -30,6 +30,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     const wordList = document.getElementById('wordList');
     let listSorted = false;
 
+    const hour = Number(new Intl.DateTimeFormat('de-DE', {
+        timeZone: 'Europe/Berlin', hour: '2-digit', hourCycle: 'h23'
+    }).format(new Date()));
+    const timeOfDay = hour >= 3 && hour < 12 ? 'Morgen' : hour >= 12 && hour < 18 ? 'Tag' : 'Abend';
+    document.getElementById('part2').textContent = 'guten ' + timeOfDay + '!';
+
     setHighlightWidth(shuffledWords);
     populateWordList(wordList, shuffledWords);
     setupInfiniteScroll();
@@ -120,22 +126,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     function setHighlightWidth(shuffledWords) {
         const maxWidth = getMaxWidth(shuffledWords);
         const slogan = document.getElementById('slogan');
-        const part1 = document.getElementById('part1');
-        const highlightElement = document.getElementById('highlight');
-        const part2 = document.getElementById('part2');
-
-        // Set the width of the highlight element
-        highlightElement.style.display = 'inline-block';
-        highlightElement.style.width = `${maxWidth}px`;
-
-        // Adjust the positioning of part1 and part2
-        slogan.style.justifyContent = 'center';
-        slogan.style.alignItems = 'center';
-        slogan.style.gap = '10px';
-
-        // Center the word list relative to the highlight element
-        const offset = (slogan.offsetWidth - highlightElement.offsetWidth) / 2;
-        slogan.style.paddingLeft = `${offset/2+10}px`;
+        slogan.style.setProperty('--word-width', maxWidth + 'px');
         slogan.style.visibility = 'visible';
     }
 
